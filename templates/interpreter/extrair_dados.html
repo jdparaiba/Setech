@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload de Notas Fiscais</title>
+</head>
+<body>
+    <h1>Upload de Nota Fiscal PDF</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            <label for="pdf_file">Selecione o PDF:</label>
+            <input type="file" id="pdf_file" name="pdf_file" accept="application/pdf" required>
+        </p>
+
+        <button type="submit">
+            Fazer Upload e Processar
+        </button>
+    </form>
+
+    {% if result %}
+        <h2>Resultado da Extração</h2>
+        <pre>{{ result }}</pre>
+    {% endif %}
+</body>
+</html>
